@@ -1,0 +1,14 @@
+# 版本锁定的原因：
+# Celery 5.5+ 起 kombu 改用 `ZADD ... GT` 与 `ZRANGE ... BYSCORE`（需 Redis >= 6.2），
+# 在 Redis 5.x 上启动 worker 会直接 CRITICAL 退出。这里锁 5.4 / kombu 5.3 / redis 5.0，
+# 兼容 Redis 5.0 及以上；把 Redis 升到 6.2+ 后可解除这三行锁定。
+celery[redis]==5.4.0
+kombu==5.3.7
+redis==5.0.8
+
+Django>=5.2,<6.0
+djangorestframework>=3.16,<4.0
+cryptography>=43.0
+python-dotenv>=1.0
+pytest>=8.0
+pytest-django>=4.9
