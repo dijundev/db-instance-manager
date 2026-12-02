@@ -230,10 +230,11 @@ db-instance-manager/
 
 | 任务 | 调度 | 幂等策略 |
 |---|---|---|
-| `rotate_credentials` | `crontab(minute=0, hour='*/12')` → 00:00 / 12:00 | 批次窗口 key = `floor(now / 12h)`；该实例本批次已轮换则跳过 |
-| `aggregate_daily_stats` | `crontab(minute=0, hour=0)` → 每日 00:00 | `update_or_create(stat_date, department, cluster)` |
+| `assets.rotate_credentials` | `crontab(minute=0, hour='*/12')` → 00:00 / 12:00 | 批次窗口 key = `floor(now / 12h)`；该实例本批次已轮换则跳过 |
+| `statistics.aggregate_daily_stats` | `crontab(minute=0, hour=0)` → 每日 00:00 | `update_or_create(stat_date, department, cluster)` |
+| `assets.purge_expired_probe_records` | `crontab(minute=30, hour=3)` → 每日 03:30 | 按 `probed_at` 删 90 天前记录（`PROBE_RECORD_RETENTION_DAYS` 可调） |
 
-两个任务都必须：单条失败不中断整体（逐条 try/except + 汇总日志）、返回处理条数便于观测。
+前两个任务都必须：单条失败不中断整体（逐条 try/except + 汇总日志）、返回处理条数便于观测。
 
 ### 7.1 密码生成
 
